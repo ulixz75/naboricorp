@@ -1,0 +1,3 @@
+# No publicar metadatos del repositorio en el sitio
+.git
+.gitignore
