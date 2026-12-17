@@ -1,19 +1,20 @@
 # NABORI Corp
 
-> Empresa de servicios educativos en Puerto Rico especializada en tutoría, preparación para el SAT/College Board, terapia educativa, homeschooling y servicios de habla y lenguaje.
+> Corporación de servicios educativos y terapéuticos 1 a 1 en Puerto Rico y online (Reg. Dept. Estado PR #352078), dirigida por la Dra. Lilliam Vega Lassús.
 
 ## Descripción
-NABORI Corp ofrece servicios educativos personalizados para estudiantes de todos los niveles en Puerto Rico. Nuestro equipo de tutores certificados y terapeutas educativos trabaja para cerrar brechas académicas y preparar a los estudiantes para el éxito universitario.
+NABORI Corp ofrece acompañamiento educativo bilingüe (ES/EN) desde Kindergarten hasta Universidad, combinando instrucción personalizada 1 a 1, diagnóstico adaptativo (CDAN) y seguimiento mensual para padres.
 
 ## Servicios principales
-- Tutoría académica personalizada (matemáticas, inglés, español, ciencias)
-- Preparación para el SAT y College Board
-- Terapia educativa para dificultades de aprendizaje
-- Programa de homeschooling estructurado
-- Servicios de habla y lenguaje
+- Tutorías académicas personalizadas 1 a 1 (Matemáticas, Español, Inglés, Ciencias)
+- Preparación individual para College Board (PAA) y SAT + Plataforma CDAN
+- Programa de Homeschooling estructurado con Hojas de Progreso mensuales
+- Terapia Educativa (sesiones de 45 minutos)
+- Evaluación (60 min) y Terapia del Habla y Lenguaje (30 y 45 minutos)
 
-## Ubicación
-Puerto Rico
+## Ubicación y Contacto
+Brighton Country Club, Dorado, PR 00646 · Online en Puerto Rico y Estados Unidos
+Tel: 727-426-4414 / 813-816-2624 · Email: naboricorp6@gmail.com
 
 ## URL
-https://naboricorp.vercel.app
+https://naboricorp.com
