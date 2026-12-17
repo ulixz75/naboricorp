@@ -20,7 +20,7 @@ export const BRAND = {
   jotformEduTherapyUrl: 'https://form.jotform.com/252265034696057',
   athMovilNumber: '727-426-4414',
   athFormsAppId: '6a0f3fdea7a40272eff031cf',
-  athFormsAppUrl: 'https://d6ycqicy.forms.app',
+  athFormsAppUrl: 'https://eu.forms.app/nbrservices/untitled-form',
   stripePricingTableId: 'prctbl_1TYpMJKb3IsDzrkBcY5CuVlF',
   stripePublishableKey:
     'pk_live_51Ibv2pKb3IsDzrkBXlAxacRVbO07k8tIxqxW8pRfdoRYxvDPOkCaEfgRpoYt9lqJdRu0LiXZt0FlIjj4UMboEBEl00RtWmdhYO',
