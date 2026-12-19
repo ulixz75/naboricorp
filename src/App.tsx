@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Language, LegalDocId } from './data/naboriData';
+import { AnnouncementBar } from './components/AnnouncementBar';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { ServicesAndFinder } from './components/ServicesAndFinder';
@@ -44,6 +45,7 @@ export function App() {
 
   return (
     <div className="min-h-screen bg-[#FAFBFD] text-slate-900">
+      <AnnouncementBar lang={lang} />
       <Navbar lang={lang} onOpenLegal={(doc) => setOpenLegalDoc(doc)} />
 
       <main>
