@@ -4,7 +4,7 @@ import { BRAND, Language, SERVICE_PILLARS } from '../data/naboriData';
 
 interface ServicesAndFinderProps {
   lang: Language;
-  onSelectPricingTab: (tab: 'monthly' | 'specialized') => void;
+  onSelectPricingTab: (tab: 'rates' | 'specialized') => void;
 }
 
 type GradeStage = 'k5' | '6_8' | '9_12' | 'uni';
@@ -61,9 +61,9 @@ export function ServicesAndFinder({ lang, onSelectPricingTab }: ServicesAndFinde
           lang === 'es'
             ? 'Acompañamiento curricular bilingüe con Hojas de Progreso mensuales y supervisión académica continua para familias.'
             : 'Bilingual curricular oversight with monthly Progress Sheets and continuous academic supervision for families.',
-        ctaText: lang === 'es' ? 'Ver planes mensuales' : 'View monthly plans',
+        ctaText: lang === 'es' ? 'Ver tarifas' : 'View rates',
         action: () => {
-          onSelectPricingTab('monthly');
+          onSelectPricingTab('rates');
           document.getElementById('precios')?.scrollIntoView({ behavior: 'smooth' });
         },
       };
@@ -80,7 +80,7 @@ export function ServicesAndFinder({ lang, onSelectPricingTab }: ServicesAndFinde
           : 'Weekly live instruction to close gaps in Math, Spanish, English, or Science, including a monthly parent progress report.',
       ctaText: lang === 'es' ? 'Explorar Plan NEXO' : 'Explore NEXO Plan',
       action: () => {
-        onSelectPricingTab('monthly');
+        onSelectPricingTab('rates');
         document.getElementById('precios')?.scrollIntoView({ behavior: 'smooth' });
       },
     };
@@ -260,7 +260,7 @@ export function ServicesAndFinder({ lang, onSelectPricingTab }: ServicesAndFinde
                     if (pillar.targetSection === 'cdan') {
                       document.getElementById('cdan')?.scrollIntoView({ behavior: 'smooth' });
                     } else {
-                      onSelectPricingTab(pillar.id === 'therapy' ? 'specialized' : 'monthly');
+                      onSelectPricingTab(pillar.id === 'therapy' ? 'specialized' : 'rates');
                       document.getElementById('precios')?.scrollIntoView({ behavior: 'smooth' });
                     }
                   }}

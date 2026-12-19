@@ -3,14 +3,13 @@ import { ArrowUpRight, Check, CreditCard, Smartphone, X } from 'lucide-react';
 import {
   BRAND,
   Language,
-  MONTHLY_PLANS,
   SPECIALIZED_SERVICES,
 } from '../data/naboriData';
 
 interface PricingSectionProps {
   lang: Language;
-  activeTab: 'monthly' | 'specialized' | 'stripe-table';
-  onChangeTab: (tab: 'monthly' | 'specialized' | 'stripe-table') => void;
+  activeTab: 'rates' | 'specialized';
+  onChangeTab: (tab: 'rates' | 'specialized') => void;
   onOpenLegal: (doc: 'refunds') => void;
 }
 
@@ -29,9 +28,9 @@ export function PricingSection({
   const [athModalOpen, setAthModalOpen] = useState(false);
   const [athImgError, setAthImgError] = useState(false);
 
-  // Dynamically load Stripe Pricing Table script only when needed
+  // Dynamically load Stripe Pricing Table script when Rates tab is active
   useEffect(() => {
-    if (activeTab !== 'stripe-table') return;
+    if (activeTab !== 'rates') return;
     const existing = document.querySelector(
       'script[src="https://js.stripe.com/v3/pricing-table.js"]'
     );
@@ -50,8 +49,8 @@ export function PricingSection({
           <div className="max-w-2xl">
             <h2 className="font-display text-3xl font-bold tracking-tight text-[#0F2347] [text-wrap:balance]">
               {lang === 'es'
-                ? 'Planes transparentes y sesiones especializadas'
-                : 'Transparent plans and specialized sessions'}
+                ? 'Tarifas y sesiones especializadas'
+                : 'Rates and specialized sessions'}
             </h2>
             <p className="mt-2.5 text-base text-slate-600">
               {lang === 'es'
@@ -69,15 +68,15 @@ export function PricingSection({
             <button
               type="button"
               role="tab"
-              aria-selected={activeTab === 'monthly'}
-              onClick={() => onChangeTab('monthly')}
+              aria-selected={activeTab === 'rates'}
+              onClick={() => onChangeTab('rates')}
               className={`min-h-[38px] cursor-pointer rounded-lg px-3.5 py-2 text-xs font-semibold whitespace-nowrap shrink-0 transition-colors duration-150 ${
-                activeTab === 'monthly'
+                activeTab === 'rates'
                   ? 'bg-white text-[#0F2347] shadow-xs'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
-              {lang === 'es' ? 'Planes Mensuales' : 'Monthly Plans'}
+              {lang === 'es' ? 'Tarifas' : 'Rates'}
             </button>
             <button
               type="button"
@@ -92,79 +91,16 @@ export function PricingSection({
             >
               {lang === 'es' ? 'Sesiones y Evaluaciones' : 'Sessions & Assessments'}
             </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeTab === 'stripe-table'}
-              onClick={() => onChangeTab('stripe-table')}
-              className={`min-h-[38px] cursor-pointer rounded-lg px-3.5 py-2 text-xs font-semibold whitespace-nowrap shrink-0 transition-colors duration-150 ${
-                activeTab === 'stripe-table'
-                  ? 'bg-white text-[#0F2347] shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              {lang === 'es' ? 'Tabla Stripe' : 'Stripe Table'}
-            </button>
           </div>
         </div>
 
-        {/* View 1: Monthly Plans */}
-        {activeTab === 'monthly' && (
-          <div className="mt-10 grid gap-6 lg:grid-cols-3">
-            {MONTHLY_PLANS.map((plan) => (
-              <div
-                key={plan.id}
-                className={`flex flex-col justify-between rounded-2xl border p-6 sm:p-8 ${
-                  plan.highlighted
-                    ? 'border-[#254EDB] bg-[#FAFBFD]'
-                    : 'border-slate-200 bg-white'
-                }`}
-              >
-                <div>
-                  <div className="flex items-baseline justify-between gap-2">
-                    <h3 className="font-display text-xl font-bold text-[#0F2347]">
-                      {plan.name}
-                    </h3>
-                    <span className="text-xs font-semibold text-[#254EDB]">
-                      {plan.tagline[lang]}
-                    </span>
-                  </div>
-                  <p className="mt-3 text-sm leading-relaxed text-slate-600">
-                    {plan.idealFor[lang]}
-                  </p>
-
-                  <div className="my-6 border-t border-slate-200/80" />
-
-                  <ul className="space-y-3">
-                    {plan.features[lang].map((feature) => (
-                      <li
-                        key={feature}
-                        className="flex items-start gap-2.5 text-sm text-slate-700"
-                      >
-                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#047857]" />
-                        <span>{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="mt-8">
-                  <a
-                    href={plan.stripeUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold whitespace-nowrap transition-colors duration-150 ${
-                      plan.highlighted
-                        ? 'bg-[#254EDB] text-white hover:bg-[#1D3FB8]'
-                        : 'bg-[#0F2347] text-white hover:bg-[#1E3A6E]'
-                    }`}
-                  >
-                    <CreditCard className="h-4 w-4 shrink-0" />
-                    {lang === 'es' ? 'Continuar con Stripe' : 'Continue with Stripe'}
-                  </a>
-                </div>
-              </div>
-            ))}
+        {/* View 1: Embedded Official Pricing Table */}
+        {activeTab === 'rates' && (
+          <div className="mt-10 rounded-2xl border border-slate-200 bg-[#FAFBFD] p-4 sm:p-6">
+            {createElement('stripe-pricing-table', {
+              'pricing-table-id': BRAND.stripePricingTableId,
+              'publishable-key': BRAND.stripePublishableKey,
+            })}
           </div>
         )}
 
@@ -264,16 +200,6 @@ export function PricingSection({
                   </div>
                 </div>
               );
-            })}
-          </div>
-        )}
-
-        {/* View 3: Embedded Stripe Official Pricing Table */}
-        {activeTab === 'stripe-table' && (
-          <div className="mt-10 rounded-2xl border border-slate-200 bg-[#FAFBFD] p-4 sm:p-6">
-            {createElement('stripe-pricing-table', {
-              'pricing-table-id': BRAND.stripePricingTableId,
-              'publishable-key': BRAND.stripePublishableKey,
             })}
           </div>
         )}

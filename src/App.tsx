@@ -20,7 +20,7 @@ export function App() {
     }
   });
 
-  const [pricingTab, setPricingTab] = useState<'monthly' | 'specialized' | 'stripe-table'>('monthly');
+  const [pricingTab, setPricingTab] = useState<'rates' | 'specialized'>('rates');
   const [openLegalDoc, setOpenLegalDoc] = useState<LegalDocId | null>(null);
 
   useEffect(() => {

@@ -82,8 +82,8 @@ export const SERVICE_PILLARS: ServicePillar[] = [
       en: 'Live online · In-person in Puerto Rico',
     },
     ctaLabel: {
-      es: 'Ver planes mensuales',
-      en: 'View monthly plans',
+      es: 'Ver tarifas',
+      en: 'View rates',
     },
     targetSection: 'pricing',
   },
@@ -197,101 +197,6 @@ export const SERVICE_PILLARS: ServicePillar[] = [
       en: 'View session rates',
     },
     targetSection: 'pricing',
-  },
-];
-
-export interface MonthlyPlan {
-  id: 'base' | 'nexo' | 'avanza';
-  name: string;
-  tagline: Record<Language, string>;
-  idealFor: Record<Language, string>;
-  features: Record<Language, string[]>;
-  stripeUrl: string;
-  highlighted?: boolean;
-}
-
-export const MONTHLY_PLANS: MonthlyPlan[] = [
-  {
-    id: 'base',
-    name: 'Plan BASE',
-    tagline: {
-      es: 'Continuidad académica semanal',
-      en: 'Weekly academic consistency',
-    },
-    idealFor: {
-      es: 'Estudiantes que necesitan refuerzo constante y hábitos de estudio.',
-      en: 'Students building steady study habits and subject mastery.',
-    },
-    features: {
-      es: [
-        'Sesiones individuales 1 a 1 en vivo',
-        'Plan de estudio personalizado según diagnóstico',
-        'Seguimiento de progreso mensual para padres',
-        'Pago recurrente seguro con Stripe o ATH Móvil',
-      ],
-      en: [
-        'Live 1-on-1 individual tutoring sessions',
-        'Personalized study plan based on initial assessment',
-        'Monthly parent progress summary',
-        'Secure recurring billing via Stripe or ATH Móvil',
-      ],
-    },
-    stripeUrl: 'https://buy.stripe.com/00wcN68RQ4Xa0M58XXcQU02',
-  },
-  {
-    id: 'nexo',
-    name: 'Plan NEXO',
-    tagline: {
-      es: 'Nuestro programa más elegido',
-      en: 'Our most popular program',
-    },
-    idealFor: {
-      es: 'Cerrar brechas en varias materias o preparar exámenes clave.',
-      en: 'Closing multi-subject gaps or preparing for key exams.',
-    },
-    features: {
-      es: [
-        'Mayor frecuencia semanal de sesiones 1 a 1',
-        'Acceso integrado a recursos y práctica adaptativa',
-        'Coordinación directa con metas escolares o PAA/SAT',
-        'Prioridad en ajuste de horarios y seguimiento',
-      ],
-      en: [
-        'Increased weekly 1-on-1 instructional frequency',
-        'Integrated access to adaptive practice resources',
-        'Aligned with school curriculum or PAA/SAT targets',
-        'Priority schedule flexibility and progress check-ins',
-      ],
-    },
-    stripeUrl: 'https://buy.stripe.com/14A4gA3xw9dq8ex0rrcQU01',
-    highlighted: true,
-  },
-  {
-    id: 'avanza',
-    name: 'Plan AVANZA',
-    tagline: {
-      es: 'Aceleración académica intensiva',
-      en: 'Intensive academic acceleration',
-    },
-    idealFor: {
-      es: 'Homeschooling acompañado, admisión universitaria o nivelación rápida.',
-      en: 'Guided homeschooling, university admission prep, or rapid catch-up.',
-    },
-    features: {
-      es: [
-        'Cobertura intensiva 1 a 1 y tutoría multidisciplinaria',
-        'Hojas de Progreso detalladas y revisión con Dra. Vega',
-        'Acceso completo a herramientas CDAN y material de práctica',
-        'Soporte prioritario para familias en PR y EE. UU.',
-      ],
-      en: [
-        'Intensive 1-on-1 coverage across multiple subjects',
-        'Detailed Progress Sheets reviewed with Dr. Vega',
-        'Full access to CDAN practice tools and study guides',
-        'Priority family support across PR and the US',
-      ],
-    },
-    stripeUrl: 'https://buy.stripe.com/eVq4gA1pogFSfGZa21cQU00',
   },
 ];
 
