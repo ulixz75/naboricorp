@@ -1,8 +1,9 @@
-import { createElement, useEffect, useState } from 'react';
-import { ArrowUpRight, Check, CreditCard, Smartphone, X } from 'lucide-react';
+import { useState } from 'react';
+import { ArrowUpRight, Check, CreditCard, Smartphone, Sparkles, X } from 'lucide-react';
 import {
   BRAND,
   Language,
+  RATE_PLANS,
   SPECIALIZED_SERVICES,
 } from '../data/naboriData';
 
@@ -25,22 +26,9 @@ export function PricingSection({
     'speech-eval': 0,
     'college-board-prep': 0,
   });
+  const [activeCardId, setActiveCardId] = useState<string | null>(null);
   const [athModalOpen, setAthModalOpen] = useState(false);
   const [athImgError, setAthImgError] = useState(false);
-
-  // Dynamically load Stripe Pricing Table script when Rates tab is active
-  useEffect(() => {
-    if (activeTab !== 'rates') return;
-    const existing = document.querySelector(
-      'script[src="https://js.stripe.com/v3/pricing-table.js"]'
-    );
-    if (!existing) {
-      const script = document.createElement('script');
-      script.src = 'https://js.stripe.com/v3/pricing-table.js';
-      script.async = true;
-      document.body.appendChild(script);
-    }
-  }, [activeTab]);
 
   return (
     <section id="precios" className="border-b border-slate-200/80 bg-white py-16 sm:py-20">
@@ -94,12 +82,151 @@ export function PricingSection({
           </div>
         </div>
 
-        {/* View 1: Embedded Official Pricing Table */}
+        {/* View 1: Custom Rate Cards matching the exact live Stripe Pricing Table */}
         {activeTab === 'rates' && (
-          <div className="mt-10 rounded-2xl border border-slate-200 bg-[#FAFBFD] p-4 sm:p-6">
-            {createElement('stripe-pricing-table', {
-              'pricing-table-id': BRAND.stripePricingTableId,
-              'publishable-key': BRAND.stripePublishableKey,
+          <div className="mt-10 grid gap-6 md:grid-cols-2 md:items-stretch">
+            {RATE_PLANS.map((plan) => {
+              const isSelected = activeCardId === plan.id;
+
+              if (plan.highlighted) {
+                return (
+                  <div
+                    key={plan.id}
+                    onClick={() => setActiveCardId(plan.id)}
+                    onMouseEnter={() => setActiveCardId(plan.id)}
+                    onMouseLeave={() => setActiveCardId(null)}
+                    className={`group relative flex flex-col justify-between rounded-2xl border-2 p-6 sm:p-8 text-white transition-all duration-200 cursor-pointer hover:-translate-y-0.5 active:scale-[0.99] ${
+                      isSelected
+                        ? 'border-[#38F9D7] bg-[#0F2A56] shadow-[0_0_30px_rgba(0,240,255,0.68),0_0_10px_rgba(56,249,215,0.9)]'
+                        : 'border-[#00F0FF] bg-[#0B1B38] shadow-[0_0_20px_rgba(0,240,255,0.45),0_0_5px_rgba(0,240,255,0.85)] hover:border-[#38F9D7] hover:bg-[#0F2A56] hover:shadow-[0_0_30px_rgba(0,240,255,0.68),0_0_10px_rgba(56,249,215,0.9)] active:border-[#38F9D7] active:bg-[#0F2A56]'
+                    }`}
+                  >
+                    <div>
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <h3 className="font-display text-2xl font-bold text-white">
+                          {plan.name[lang]}
+                        </h3>
+                        {plan.badge && (
+                          <span className="inline-flex items-center gap-1.5 text-xs font-extrabold tracking-wider text-[#00F0FF] uppercase transition-colors duration-200 group-hover:text-[#38F9D7]">
+                            <Sparkles className="h-3.5 w-3.5 shrink-0" />
+                            {plan.badge[lang]}
+                          </span>
+                        )}
+                      </div>
+
+                      <div className="mt-4 flex flex-wrap items-baseline gap-2">
+                        <span className="font-display text-4xl font-extrabold tracking-tight text-white tabular-nums">
+                          {plan.price}
+                        </span>
+                        <span className="font-mono text-sm font-medium text-[#7CFEE5]">
+                          {plan.priceUnit[lang]}
+                        </span>
+                      </div>
+                      <p className="mt-1 text-xs font-semibold text-[#00F0FF]">
+                        {plan.priceNote[lang]}
+                      </p>
+
+                      <p className="mt-4 text-sm leading-relaxed text-slate-200">
+                        {plan.description[lang]}
+                      </p>
+
+                      <div className="my-6 border-t border-white/15" />
+
+                      <ul className="space-y-2.5">
+                        {plan.features[lang].map((feature) => (
+                          <li
+                            key={feature}
+                            className="flex items-start gap-2.5 text-sm leading-snug text-slate-100"
+                          >
+                            <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#38F9D7]" />
+                            <span>{feature}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div className="mt-8">
+                      <a
+                        href={plan.stripeUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-lg bg-[#00F0FF] px-5 py-2.5 text-sm font-bold text-[#0B1B38] whitespace-nowrap transition-colors duration-200 hover:bg-[#38F9D7] active:bg-[#7CFEE5] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#38F9D7]"
+                      >
+                        <CreditCard className="h-4 w-4 shrink-0" />
+                        {plan.ctaLabel[lang]}
+                      </a>
+                    </div>
+                  </div>
+                );
+              }
+
+              return (
+                <div
+                  key={plan.id}
+                  onClick={() => setActiveCardId(plan.id)}
+                  onMouseEnter={() => setActiveCardId(plan.id)}
+                  onMouseLeave={() => setActiveCardId(null)}
+                  className={`group flex flex-col justify-between rounded-2xl border-2 p-6 sm:p-8 transition-all duration-200 cursor-pointer hover:-translate-y-0.5 active:scale-[0.99] ${
+                    isSelected
+                      ? 'border-[#254EDB] bg-[#EEF4FF] shadow-md'
+                      : 'border-slate-200 bg-white hover:border-[#254EDB] hover:bg-[#EEF4FF] hover:shadow-md active:border-[#254EDB] active:bg-[#E0ECFF]'
+                  }`}
+                >
+                  <div>
+                    <h3 className="font-display text-2xl font-bold text-[#0F2347]">
+                      {plan.name[lang]}
+                    </h3>
+
+                    <div className="mt-4 flex flex-wrap items-baseline gap-2">
+                      <span className="font-display text-4xl font-extrabold tracking-tight text-[#0F2347] tabular-nums">
+                        {plan.price}
+                      </span>
+                      <span className="font-mono text-sm font-medium text-slate-600">
+                        {plan.priceUnit[lang]}
+                      </span>
+                    </div>
+                    <p className="mt-1 text-xs font-semibold text-[#254EDB]">
+                      {plan.priceNote[lang]}
+                    </p>
+
+                    <p className="mt-4 text-sm leading-relaxed text-slate-600">
+                      {plan.description[lang]}
+                    </p>
+
+                    <div className="my-6 border-t border-slate-200/80" />
+
+                    <ul className="space-y-2.5">
+                      {plan.features[lang].map((feature) => (
+                        <li
+                          key={feature}
+                          className="flex items-start gap-2.5 text-sm leading-snug text-slate-700"
+                        >
+                          <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#047857]" />
+                          <span>{feature}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="mt-8">
+                    <a
+                      href={plan.stripeUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      className={`inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold text-white whitespace-nowrap transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#254EDB] ${
+                        isSelected
+                          ? 'bg-[#254EDB]'
+                          : 'bg-[#0F2347] group-hover:bg-[#254EDB] active:bg-[#1D3FB8]'
+                      }`}
+                    >
+                      <CreditCard className="h-4 w-4 shrink-0" />
+                      {plan.ctaLabel[lang]}
+                    </a>
+                  </div>
+                </div>
+              );
             })}
           </div>
         )}
@@ -111,10 +238,19 @@ export function PricingSection({
               const selectedIdx = selectedOptions[svc.id] ?? 0;
               const activeOption = svc.options[selectedIdx] ?? svc.options[0];
 
+              const isSelected = activeCardId === svc.id;
+
               return (
                 <div
                   key={svc.id}
-                  className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 sm:p-8"
+                  onClick={() => setActiveCardId(svc.id)}
+                  onMouseEnter={() => setActiveCardId(svc.id)}
+                  onMouseLeave={() => setActiveCardId(null)}
+                  className={`flex flex-col justify-between rounded-2xl border-2 p-6 sm:p-8 transition-all duration-200 cursor-pointer hover:-translate-y-0.5 active:scale-[0.99] ${
+                    isSelected
+                      ? 'border-[#254EDB] bg-[#EEF4FF] shadow-md'
+                      : 'border-slate-200 bg-white hover:border-[#254EDB] hover:bg-[#EEF4FF] hover:shadow-md active:border-[#254EDB] active:bg-[#E0ECFF]'
+                  }`}
                 >
                   <div>
                     <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-slate-100 pb-4">

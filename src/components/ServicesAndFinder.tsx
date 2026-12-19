@@ -55,8 +55,8 @@ export function ServicesAndFinder({ lang, onSelectPricingTab }: ServicesAndFinde
       return {
         title:
           lang === 'es'
-            ? 'Programa de Homeschooling Estructurado (Plan AVANZA)'
-            : 'Structured Homeschooling Program (AVANZA Plan)',
+            ? 'Programa de Homeschooling Estructurado'
+            : 'Structured Homeschooling Program',
         detail:
           lang === 'es'
             ? 'Acompañamiento curricular bilingüe con Hojas de Progreso mensuales y supervisión académica continua para familias.'
@@ -72,13 +72,13 @@ export function ServicesAndFinder({ lang, onSelectPricingTab }: ServicesAndFinde
     return {
       title:
         lang === 'es'
-          ? 'Plan NEXO — Tutorías Académicas 1 a 1'
-          : 'NEXO Plan — 1-on-1 Academic Tutoring',
+          ? 'Tutorías Académicas 1 a 1'
+          : '1-on-1 Academic Tutoring',
       detail:
         lang === 'es'
           ? 'Refuerzo semanal en vivo para cerrar brechas en Matemáticas, Español, Inglés o Ciencias, con informe mensual de progreso.'
           : 'Weekly live instruction to close gaps in Math, Spanish, English, or Science, including a monthly parent progress report.',
-      ctaText: lang === 'es' ? 'Explorar Plan NEXO' : 'Explore NEXO Plan',
+      ctaText: lang === 'es' ? 'Ver tarifas de Tutorías' : 'View Tutoring rates',
       action: () => {
         onSelectPricingTab('rates');
         document.getElementById('precios')?.scrollIntoView({ behavior: 'smooth' });

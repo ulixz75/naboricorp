@@ -200,6 +200,226 @@ export const SERVICE_PILLARS: ServicePillar[] = [
   },
 ];
 
+export interface RatePlan {
+  id: 'tutoring' | 'homeschooling' | 'exam-prep' | 'college-board';
+  name: Record<Language, string>;
+  badge?: Record<Language, string>;
+  price: string;
+  priceUnit: Record<Language, string>;
+  priceNote: Record<Language, string>;
+  description: Record<Language, string>;
+  features: Record<Language, string[]>;
+  ctaLabel: Record<Language, string>;
+  stripeUrl: string;
+  highlighted?: boolean;
+}
+
+export const RATE_PLANS: RatePlan[] = [
+  {
+    id: 'tutoring',
+    name: {
+      es: 'Tutorías',
+      en: 'Tutoring',
+    },
+    badge: {
+      es: 'Más popular',
+      en: 'Most popular',
+    },
+    price: '$22',
+    priceUnit: {
+      es: 'USD / sesión',
+      en: 'USD / session',
+    },
+    priceNote: {
+      es: 'Sesiones de 50 minutos',
+      en: '50-minute sessions',
+    },
+    description: {
+      es: 'Tutorías académicas remotas y personalizadas para estudiantes desde K-12 hasta nivel universitario, con apoyo en matemáticas, ciencias, idiomas y otras materias fundamentales. Sesiones interactivas en línea, adaptadas a las necesidades y ritmo de cada estudiante.',
+      en: 'Remote, personalized academic tutoring for K-12 through university students, supporting math, science, languages, and other core subjects. Interactive online sessions tailored to each student’s needs and pace.',
+    },
+    features: {
+      es: [
+        'Sesión personalizada 1-a-1 con tutor especializado',
+        'Material de estudio adaptado a nivel del estudiante',
+        'Acceso a banco de ejercicios interactivos (plataforma propia)',
+        'Seguimiento académico con reportes mensuales',
+        'Asistente IA para aclarar dudas entre sesiones (disponible 24/7)',
+        'Generador de resúmenes automáticos de temas después de cada clase',
+        'Preguntas generadas por IA basadas en los temas de la sesión',
+        'Análisis de errores automático: IA detecta patrones de dificultad',
+      ],
+      en: [
+        'Personalized 1-on-1 session with a specialized tutor',
+        'Study materials adapted to the student’s level',
+        'Access to interactive exercise bank (proprietary platform)',
+        'Academic tracking with monthly reports',
+        'AI assistant to clarify questions between sessions (available 24/7)',
+        'Automatic topic summary generator after each class',
+        'AI-generated practice questions based on session topics',
+        'Automatic error analysis: AI detects difficulty patterns',
+      ],
+    },
+    ctaLabel: {
+      es: 'Pagar en Stripe',
+      en: 'Pay with Stripe',
+    },
+    stripeUrl:
+      'https://checkout.stripe.com/c/pay/prctbl_1TYpMJKb3IsDzrkBcY5CuVlF/prctblitm_Vq08XfNhx9hYZh#fidkdWxOYHwnPyd1blppbHNgWjA0TGdzN3VOZzZMdkF%2Fd25HXWlEfWRmV1NnSjUybj1xTH10fVI9dVdjYWpXXH1zQVVKbkZkQGNiV3VqXHE8aXRPYVdwNUlsXV9xNUNpTG9vMVBIZ2pAR0BpNTVXcVJoYW1cSid4JSUl',
+    highlighted: true,
+  },
+  {
+    id: 'homeschooling',
+    name: {
+      es: 'Homeschooling',
+      en: 'Homeschooling',
+    },
+    price: '$25',
+    priceUnit: {
+      es: 'USD / sesión',
+      en: 'USD / session',
+    },
+    priceNote: {
+      es: 'Sesiones de 80 minutos · Reserva mínima: 4 sesiones',
+      en: '80-minute sessions · Minimum booking: 4 sessions',
+    },
+    description: {
+      es: 'Servicios integrales de homeschooling con apoyo educativo estructurado, planes de estudio personalizados, seguimiento académico y acompañamiento remoto para estudiantes de diferentes niveles educativos.',
+      en: 'Comprehensive homeschooling services with structured educational support, personalized study plans, academic tracking, and remote guidance for students across grade levels.',
+    },
+    features: {
+      es: [
+        'Sesión extendida 1-a-1 para múltiples materias',
+        'Currículo personalizado alineado a objetivos educativos',
+        'Planificación semanal de aprendizaje',
+        'Evaluaciones formativas y progresivas',
+        'Planes de aprendizaje generados por IA (adaptativos)',
+        'Sistema de recomendaciones para ajustar ritmo y dificultad',
+        'Portafolio digital de progreso',
+        'Aclaración de dudas vía chat con IA entre sesiones',
+      ],
+      en: [
+        'Extended 1-on-1 session covering multiple subjects',
+        'Personalized curriculum aligned with educational goals',
+        'Weekly learning planning',
+        'Formative and progressive assessments',
+        'AI-generated adaptive learning plans',
+        'Recommendation system to adjust pace and difficulty',
+        'Digital progress portfolio',
+        'Question support via AI chat between sessions',
+      ],
+    },
+    ctaLabel: {
+      es: 'Pagar en Stripe',
+      en: 'Pay with Stripe',
+    },
+    stripeUrl:
+      'https://checkout.stripe.com/c/pay/prctbl_1TYpMJKb3IsDzrkBcY5CuVlF/prctblitm_Vq08v3pWruAZKk#fidkdWxOYHwnPyd1blppbHNgWjA0TGdzN3VOZzZMdkF%2Fd25HXWlEfWRmV1NnSjUybj1xTH10fVI9dVdjYWpXXH1zQVVKbkZkQGNiV3VqXHE8aXRPYVdwNUlsXV9xNUNpTG9vMVBIZ2pAR0BpNTVXcVJoYW1cSid4JSUl',
+  },
+  {
+    id: 'exam-prep',
+    name: {
+      es: 'Preparación para exámenes',
+      en: 'Exam Preparation',
+    },
+    price: '$25',
+    priceUnit: {
+      es: 'USD / sesión',
+      en: 'USD / session',
+    },
+    priceNote: {
+      es: 'Sesiones de 60 minutos',
+      en: '60-minute sessions',
+    },
+    description: {
+      es: 'Preparación profesional para exámenes académicos y de admisión, ofreciendo prácticas guiadas, simulaciones, refuerzo de conocimientos y técnicas efectivas para mejorar resultados en pruebas escolares y universitarias.',
+      en: 'Professional preparation for academic and admissions exams, featuring guided practice, mock exams, content reinforcement, and effective techniques to boost school and university test scores.',
+    },
+    features: {
+      es: [
+        'Sesiones online enfocadas en preparación para exámenes y refuerzo académico',
+        'Plan de estudio personalizado según el tema y nivel del estudiante',
+        'Material de repaso resumido y organizado para estudiar de forma eficiente',
+        'Acceso a ejercicios prácticos y preguntas de evaluación interactivas',
+        'Simulacros de examen para practicar antes de la fecha oficial',
+        'Seguimiento del progreso y detección de temas que requieren más atención',
+        'Análisis inteligente de errores: identifica patrones y áreas débiles',
+        'Recomendaciones automáticas de estudio según el desempeño del estudiante',
+        'Técnicas y estrategias para mejorar la preparación y el rendimiento en exámenes',
+      ],
+      en: [
+        'Online sessions focused on exam prep and academic reinforcement',
+        'Personalized study plan tailored to topic and student level',
+        'Summarized, organized review materials for efficient studying',
+        'Access to practice exercises and interactive assessment questions',
+        'Mock exams to practice ahead of the official test date',
+        'Progress tracking and detection of topics needing more attention',
+        'Smart error analysis identifying patterns and weak areas',
+        'Automated study recommendations based on student performance',
+        'Techniques and strategies to improve exam readiness and performance',
+      ],
+    },
+    ctaLabel: {
+      es: 'Pagar en Stripe',
+      en: 'Pay with Stripe',
+    },
+    stripeUrl:
+      'https://checkout.stripe.com/c/pay/prctbl_1TYpMJKb3IsDzrkBcY5CuVlF/prctblitm_Vq089Aba4BVSuy#fidkdWxOYHwnPyd1blppbHNgWjA0TGdzN3VOZzZMdkF%2Fd25HXWlEfWRmV1NnSjUybj1xTH10fVI9dVdjYWpXXH1zQVVKbkZkQGNiV3VqXHE8aXRPYVdwNUlsXV9xNUNpTG9vMVBIZ2pAR0BpNTVXcVJoYW1cSid4JSUl',
+  },
+  {
+    id: 'college-board',
+    name: {
+      es: 'Repaso de College Board',
+      en: 'College Board Prep',
+    },
+    price: '$30',
+    priceUnit: {
+      es: 'USD / hora',
+      en: 'USD / hour',
+    },
+    priceNote: {
+      es: '4 horas* completas · Total: $120.00',
+      en: '4 full hours* · Total: $120.00',
+    },
+    description: {
+      es: 'Programas especializados de repaso y preparación para exámenes del College Board, incluyendo SAT®, PSAT®, AP® y evaluaciones estandarizadas, con estrategias académicas enfocadas en maximizar el rendimiento del estudiante.',
+      en: 'Specialized review and preparation programs for College Board exams, including SAT®, PSAT®, AP®, and standardized assessments, with academic strategies focused on maximizing student performance.',
+    },
+    features: {
+      es: [
+        'Coaching especializado SAT/PAA con estrategia comprobada',
+        'Análisis detallado de fortalezas y áreas de mejora',
+        'Pruebas de práctica oficial y evaluaciones simuladas',
+        'Técnicas de time management y test-taking strategies',
+        'Análisis predictivo de score con IA (estimación de puntuación final)',
+        'Plan de estudio dinámico: IA ajusta focus según debilidades detectadas',
+        'Análisis de ensayos con feedback automático (escritura + estructura)',
+        'Banco de ejercicios categorizados + recomendaciones personalizadas',
+        'Reporte de progreso semanal',
+        '*Horas adicionales después de 4 h: $23 por cada hora solicitada.',
+      ],
+      en: [
+        'Specialized SAT/PAA coaching with proven strategy',
+        'Detailed analysis of strengths and areas for improvement',
+        'Official practice tests and simulated evaluations',
+        'Time management and test-taking strategies',
+        'Predictive score analysis with AI (estimated final score)',
+        'Dynamic study plan: AI adjusts focus based on detected weaknesses',
+        'Essay analysis with automated feedback (writing + structure)',
+        'Categorized exercise bank + personalized recommendations',
+        'Weekly progress report',
+        '*Additional hours after 4 hrs: $23 per requested hour.',
+      ],
+    },
+    ctaLabel: {
+      es: 'Pagar en Stripe',
+      en: 'Pay with Stripe',
+    },
+    stripeUrl:
+      'https://checkout.stripe.com/c/pay/prctbl_1TYpMJKb3IsDzrkBcY5CuVlF/prctblitm_Vq08YssoNHe1Au#fidkdWxOYHwnPyd1blppbHNgWjA0TGdzN3VOZzZMdkF%2Fd25HXWlEfWRmV1NnSjUybj1xTH10fVI9dVdjYWpXXH1zQVVKbkZkQGNiV3VqXHE8aXRPYVdwNUlsXV9xNUNpTG9vMVBIZ2pAR0BpNTVXcVJoYW1cSid4JSUl',
+  },
+];
+
 export interface SpecializedOption {
   label: Record<Language, string>;
   price: string;
